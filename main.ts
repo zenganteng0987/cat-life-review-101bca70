@@ -1,13 +1,15 @@
-// Your Cat's One-Line Review of Your Life Choices
-// One line, in the cat's own voice, judging the owner's choices
-// by the only standards that matter: sunbeams, warmth, and timing.
-
+// A cat's one-line review: one star awarded, and the cat keeps it.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Sharpened: a specific cost (200 weekends), the cat included in the
-// move ("us"), and the lamp left as the final, quietly damning detail.
-const line =
-  "You spent 200 weekends earning a promotion, moved us to a flat with no sunbeam, and bought a lamp that pretends to be morning.";
+const verdictParts: string[] = [
+  "200 weekends, one promotion, zero sunbeams, and a lamp pretending it's morning:",
+  "one star for your life choices — and that star is mine, for staying.",
+];
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n", "utf8");
+function renderReview(parts: string[]): string {
+  return parts.join(" ") + "\n";
+}
+
+const outputDir = "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(`${outputDir}/entry.txt`, renderReview(verdictParts), "utf8");
