@@ -1,15 +1,18 @@
-// A cat's one-line review: one star awarded, and the cat keeps it.
+// Four grievances, one star, and a cat who stays anyway.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const verdictParts: string[] = [
-  "200 weekends, one promotion, zero sunbeams, and a lamp pretending it's morning:",
-  "one star for your life choices — and that star is mine, for staying.",
+const grievances: string[] = [
+  "200 weekends",
+  "one promotion",
+  "zero sunbeams",
+  "dinner eleven minutes late Tuesday",
 ];
 
-function renderReview(parts: string[]): string {
-  return parts.join(" ") + "\n";
+const verdict = "one star — I'm sitting on it, and staying anyway.";
+
+function composeReview(items: string[], closing: string): string {
+  return `${items.join(", ")}: ${closing}\n`;
 }
 
-const outputDir = "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(`${outputDir}/entry.txt`, renderReview(verdictParts), "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", composeReview(grievances, verdict), "utf8");
